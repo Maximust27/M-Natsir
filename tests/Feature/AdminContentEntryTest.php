@@ -201,7 +201,7 @@ it('creates a case-focused media record with date-derived year and uploaded thum
 
     $component = Livewire::test(Media::class)
         ->assertSee('Featured Appearance')
-        ->assertSee('11 appearance ditemukan')
+        ->assertSee('19 appearance ditemukan')
         ->assertSee($thumbnailSrc, false);
 
     expect(substr_count($component->html(), $thumbnailSrc))->toBe(2);
@@ -214,7 +214,7 @@ it('creates a case-focused media record with date-derived year and uploaded thum
 });
 
 it('does not silently reimport retired PR-only appearances into a fresh database', function () {
-    $this->assertDatabaseCount('media_appearances', 10);
+    $this->assertDatabaseCount('media_appearances', 18);
 
     expect(MediaAppearance::query()->where('category', 'media-visits')->count())->toBe(0)
         ->and(MediaAppearance::query()->where('category', 'recognition')->count())->toBe(0)
@@ -244,7 +244,7 @@ it('unpublishes legacy seeded PR visits on re-seed without deleting them or touc
 
     expect($legacy->fresh()->is_published)->toBeFalse()
         ->and($manual->fresh()->is_published)->toBeTrue()
-        ->and(MediaAppearance::query()->count())->toBe(12);
+        ->and(MediaAppearance::query()->count())->toBe(20);
 
     $this->get(route('media'))
         ->assertDontSee('Sinergi PPATK dan Pikiran Rakyat')

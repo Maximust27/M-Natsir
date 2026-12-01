@@ -92,10 +92,12 @@ it('links media navigation to the top level route', function () {
 
 it('prioritizes major broadcasters and includes the featured appearance in the full archive', function () {
     $component = Livewire::test(Media::class)
-        ->assertSee('10 appearance ditemukan')
+        ->assertSee('18 appearance ditemukan')
         ->assertSee('Featured Appearance')
         ->assertSeeInOrder([
             'Dialog Squawk Box: Professional Money Laundering dan Aliran Transaksi',
+            'PPATK Ungkap Pengemplang Pajak Tekstil, Rp12 T di Rekening Karyawan',
+            'Transaksi Janggal Pemilu, ICW: Publik Perlu Tahu Pelakunya',
             'PPATK Ungkap 571 Ribu Penerima Bansos Aktif Main Judi Online, Kemensos Siap Evaluasi',
             'Diskusi Daring: Mati Melarat Karena Judi',
             'Laporan dari Perbankan Sangat Membantu PPATK Lacak Transaksi Mencurigakan',
@@ -113,7 +115,7 @@ it('shows a fallback when the highest priority appearance has no thumbnail', fun
     Livewire::test(Media::class)
         ->assertSee('Featured Appearance')
         ->assertSee('Belum ada gambar')
-        ->assertSee('10 appearance ditemukan');
+        ->assertSee('18 appearance ditemukan');
 });
 
 it('renders verified appearance thumbnails', function () {

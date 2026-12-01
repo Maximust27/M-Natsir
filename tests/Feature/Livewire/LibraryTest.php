@@ -24,6 +24,8 @@ it('keeps institutional contributions separate from authored works', function ()
     Livewire::test(Library::class)
         ->set('collection', 'institutional')
         ->assertSee('Laporan Semester I PPATK 2020')
+        ->assertSee('Laporan Survei Kepuasan Masyarakat Layanan Wawancara Media Semester I Tahun 2024')
+        ->assertSee('Editor: M. Natsir Kongah')
         ->assertDontSee('YAYASAN, SOEKARNO DAN PENCUCIAN UANG')
         ->assertDontSee('The FATF Recommendations');
 });
