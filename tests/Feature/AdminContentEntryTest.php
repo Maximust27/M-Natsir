@@ -174,7 +174,7 @@ it('creates a case-focused media record with date-derived year and uploaded thum
         ->set('entry.title', 'Diskusi Penanganan Kasus Transaksi Mencurigakan')
         ->set('entry.category', 'case-coverage')
         ->set('entry.date', '2026-11-09')
-        ->set('entry.outlet', 'Forum Kasus Nusantara')
+        ->set('entry.outlet', 'CNN Indonesia')
         ->set('entry.role', 'Narasumber analisis kasus')
         ->set('entry.summary', 'Paparan mengenai penelusuran dana dan pemeriksaan transaksi mencurigakan.')
         ->set('entry.topics_text', 'TPPU, Penelusuran Dana, TPPU')
