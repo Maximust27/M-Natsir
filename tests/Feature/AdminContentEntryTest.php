@@ -197,9 +197,20 @@ it('creates a case-focused media record with date-derived year and uploaded thum
 
     Storage::disk('public')->assertExists(Str::after($media->thumbnail_url, '/storage/'));
 
-    Livewire::test(Media::class)
-        ->call('selectCategory', 'case-coverage')
+    $thumbnailSrc = 'src="'.$media->thumbnail_url.'"';
+
+    $component = Livewire::test(Media::class)
+        ->assertSee('Featured Appearance')
+        ->assertSee('11 appearance ditemukan')
+        ->assertSee($thumbnailSrc, false);
+
+    expect(substr_count($component->html(), $thumbnailSrc))->toBe(2);
+
+    $component->call('selectCategory', 'case-coverage')
+        ->assertDontSee('Featured Appearance')
         ->assertSee('Diskusi Penanganan Kasus Transaksi Mencurigakan');
+
+    expect(substr_count($component->html(), $thumbnailSrc))->toBe(1);
 });
 
 it('does not silently reimport retired PR-only appearances into a fresh database', function () {

@@ -89,15 +89,18 @@ it('links media navigation to the top level route', function () {
         ->assertSee('Library');
 });
 
-it('does not duplicate the featured appearance in the default archive grid', function () {
-    $component = Livewire::test(Media::class);
+it('includes the featured appearance in the complete default archive grid', function () {
+    $component = Livewire::test(Media::class)
+        ->assertSee('10 appearance ditemukan')
+        ->assertSee('Featured Appearance')
+        ->assertSee('Belum ada gambar');
 
     expect(
         substr_count(
             $component->html(),
             'PPATK Ungkap 571 Ribu Penerima Bansos Aktif Main Judi Online, Kemensos Siap Evaluasi'
         )
-    )->toBe(1);
+    )->toBe(2);
 });
 
 it('renders verified appearance thumbnails', function () {
