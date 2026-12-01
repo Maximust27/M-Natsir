@@ -24,8 +24,8 @@ it('shows three accessible module cards and a tailored form directly below the s
         ->assertSee('02 / MODUL')
         ->assertSee('03 / MODUL')
         ->assertSee('13 terbit')
-        ->assertSee('22 terbit')
-        ->assertSee('10 terbit')
+        ->assertSee('23 terbit')
+        ->assertSee('18 terbit')
         ->assertSee('aria-pressed="false"', false);
 
     Livewire::test(ContentEntry::class)

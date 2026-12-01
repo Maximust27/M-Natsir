@@ -17,7 +17,7 @@ let checkedLinks = 0;
 let checkedImages = 0;
 
 const REQUIRED_PAGES = [
-    '/', '/tentang', '/articles', '/library', '/media', '/contact',
+    '/', '/tentang', '/articles', '/library', '/media',
     '/topik/anti-pencucian-uang',
     '/topik/pencucian-uang-profesional',
     '/topik/intelijen-keuangan',
@@ -102,6 +102,7 @@ async function audit() {
         for (const path of REQUIRED_PAGES) {
             assert.ok(sitemapURLs.some((url) => localPath(url) === path), 'missing sitemap page: ' + path);
         }
+        assert.ok(!sitemapURLs.some((url) => ['/contact', '/contact/cv'].includes(new URL(url).pathname)), 'retired contact URL in sitemap');
     });
 
     await check('robots.txt reflects indexable audit mode', async () => {
@@ -184,7 +185,7 @@ async function audit() {
                 const href = attribute(anchor, 'href');
                 if (!href || href.startsWith('#') || /^(mailto:|tel:|javascript:)/i.test(href)) continue;
                 const link = new URL(href, origin);
-                if (link.origin === origin && link.pathname !== '/contact/cv') {
+                if (link.origin === origin) {
                     links.add(link.pathname + link.search);
                 }
             }
@@ -212,6 +213,16 @@ async function audit() {
         assert.equal(response.status, 404);
         await response.text(); // Drain response so Undici can reuse the socket safely.
     });
+
+    for (const path of ['/contact', '/contact/cv']) {
+        await check('retired URL returns HTTP 404 ' + path, async () => {
+            const response = await fetch(new URL(path, origin), {
+                signal: AbortSignal.timeout(15000),
+            });
+            assert.equal(response.status, 404);
+            await response.text();
+        });
+    }
 
     for (const link of links) {
         await check('internal link ' + link, async () => {
