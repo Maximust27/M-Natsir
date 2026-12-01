@@ -24,8 +24,8 @@ it('shows three accessible module cards and a tailored form directly below the s
         ->assertSee('02 / MODUL')
         ->assertSee('03 / MODUL')
         ->assertSee('13 terbit')
-        ->assertSee('22 terbit')
-        ->assertSee('10 terbit')
+        ->assertSee('23 terbit')
+        ->assertSee('18 terbit')
         ->assertSee('aria-pressed="false"', false);
 
     Livewire::test(ContentEntry::class)
@@ -174,7 +174,7 @@ it('creates a case-focused media record with date-derived year and uploaded thum
         ->set('entry.title', 'Diskusi Penanganan Kasus Transaksi Mencurigakan')
         ->set('entry.category', 'case-coverage')
         ->set('entry.date', '2026-11-09')
-        ->set('entry.outlet', 'Forum Kasus Nusantara')
+        ->set('entry.outlet', 'CNN Indonesia')
         ->set('entry.role', 'Narasumber analisis kasus')
         ->set('entry.summary', 'Paparan mengenai penelusuran dana dan pemeriksaan transaksi mencurigakan.')
         ->set('entry.topics_text', 'TPPU, Penelusuran Dana, TPPU')
@@ -197,13 +197,24 @@ it('creates a case-focused media record with date-derived year and uploaded thum
 
     Storage::disk('public')->assertExists(Str::after($media->thumbnail_url, '/storage/'));
 
-    Livewire::test(Media::class)
-        ->call('selectCategory', 'case-coverage')
+    $thumbnailSrc = 'src="'.$media->thumbnail_url.'"';
+
+    $component = Livewire::test(Media::class)
+        ->assertSee('Featured Appearance')
+        ->assertSee('19 appearance ditemukan')
+        ->assertSee($thumbnailSrc, false);
+
+    expect(substr_count($component->html(), $thumbnailSrc))->toBe(2);
+
+    $component->call('selectCategory', 'case-coverage')
+        ->assertDontSee('Featured Appearance')
         ->assertSee('Diskusi Penanganan Kasus Transaksi Mencurigakan');
+
+    expect(substr_count($component->html(), $thumbnailSrc))->toBe(1);
 });
 
 it('does not silently reimport retired PR-only appearances into a fresh database', function () {
-    $this->assertDatabaseCount('media_appearances', 10);
+    $this->assertDatabaseCount('media_appearances', 18);
 
     expect(MediaAppearance::query()->where('category', 'media-visits')->count())->toBe(0)
         ->and(MediaAppearance::query()->where('category', 'recognition')->count())->toBe(0)
@@ -233,7 +244,7 @@ it('unpublishes legacy seeded PR visits on re-seed without deleting them or touc
 
     expect($legacy->fresh()->is_published)->toBeFalse()
         ->and($manual->fresh()->is_published)->toBeTrue()
-        ->and(MediaAppearance::query()->count())->toBe(12);
+        ->and(MediaAppearance::query()->count())->toBe(20);
 
     $this->get(route('media'))
         ->assertDontSee('Sinergi PPATK dan Pikiran Rakyat')

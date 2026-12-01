@@ -58,6 +58,10 @@ class ContentSeeder extends Seeder
     private function seedLibrary(): void
     {
         foreach (require database_path('seeders/data/library_resources.php') as $position => $record) {
+            if (DB::table('library_resources')->where('title', $record['title'])->where('url', $record['url'])->exists()) {
+                continue;
+            }
+
             DB::table('library_resources')->insertOrIgnore([
                 'seed_key' => hash('sha256', $record['title'].'|'.$record['url']),
                 'collection' => $record['collection'],
@@ -88,6 +92,10 @@ class ContentSeeder extends Seeder
     private function seedMedia(): void
     {
         foreach (require database_path('seeders/data/media_appearances.php') as $position => $record) {
+            if (DB::table('media_appearances')->where('url', $record['url'])->exists()) {
+                continue;
+            }
+
             DB::table('media_appearances')->insertOrIgnore([
                 'seed_key' => hash('sha256', $record['title'].'|'.$record['url']),
                 'category' => $record['category'],

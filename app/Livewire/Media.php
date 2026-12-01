@@ -5,6 +5,7 @@ namespace App\Livewire;
 use App\Models\MediaAppearance;
 
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Str;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Attributes\Url;
@@ -40,13 +41,6 @@ class Media extends Component
         $allAppearances = $this->appearances();
         $appearances = $this->filteredAppearances();
         $featuredAppearance = $allAppearances[0] ?? null;
-
-        if ($featuredAppearance !== null && trim($this->search) === '' && $this->activeCategory === 'all') {
-            $appearances = array_values(array_filter(
-                $appearances,
-                fn (array $appearance): bool => $appearance['title'] !== $featuredAppearance['title'],
-            ));
-        }
 
         return view('livewire.media', [
             'categories' => $this->categories(),
@@ -156,8 +150,26 @@ class Media extends Component
         return MediaAppearance::query()
             ->where('is_published', true)
             ->orderBy('sort_order')
+            ->orderBy('id')
             ->get()
+            ->sortBy(fn (MediaAppearance $row): int => $this->outletPriority($row->outlet))
+            ->values()
             ->map(static fn (MediaAppearance $row): array => $row->toCardArray())
             ->all();
+    }
+
+    /**
+     * Editorial outlet priority; this is not a measurement of audience traffic.
+     */
+    private function outletPriority(string $outlet): int
+    {
+        $outlet = mb_strtolower($outlet);
+
+        return match (true) {
+            Str::contains($outlet, ['cnn indonesia', 'cnn', 'cnbc']) => 0,
+            Str::contains($outlet, ['metro tv', 'metrotv', 'medcom', 'tvone', 'tv one', 'kompas', 'detik', 'tempo', 'media indonesia', 'liputan6', 'sctv', 'indosiar', 'rcti', 'republika', 'kumparan', 'kontan', 'trans7', 'trans tv']) => 1,
+            Str::contains($outlet, ['rri', 'antara', 'the jakarta post']) => 2,
+            default => 3,
+        };
     }
 }

@@ -14,8 +14,8 @@ use App\Livewire\Media;
 
 it('creates separate schemas for each public card type and imports the original catalogues', function () {
     $this->assertDatabaseCount('articles', 13);
-    $this->assertDatabaseCount('library_resources', 22);
-    $this->assertDatabaseCount('media_appearances', 10);
+    $this->assertDatabaseCount('library_resources', 23);
+    $this->assertDatabaseCount('media_appearances', 18);
 
     foreach ([
         'articles' => ['category', 'category_label', 'source', 'date_label', 'excerpt', 'url', 'access_label', 'is_primary_source', 'source_note'],
@@ -110,8 +110,8 @@ it('seeds data idempotently without overwriting edited content or existing admin
     $this->seed(ContentSeeder::class);
 
     $this->assertDatabaseCount('articles', 13);
-    $this->assertDatabaseCount('library_resources', 22);
-    $this->assertDatabaseCount('media_appearances', 10);
+    $this->assertDatabaseCount('library_resources', 23);
+    $this->assertDatabaseCount('media_appearances', 18);
 
     expect($record->fresh()->title)->toBe('Judul hasil penyuntingan')
         ->and($admin->fresh()->is_admin)->toBeTrue()
@@ -128,8 +128,8 @@ it('uses the layout for the sole logout action and shows live content counts on 
         ->get(route('admin.dashboard'))
         ->assertOk()
         ->assertSee('12 terbit')
-        ->assertSee('22 terbit')
-        ->assertSee('10 terbit')
+        ->assertSee('23 terbit')
+        ->assertSee('18 terbit')
         ->assertSee('Kembali ke website')
         ->getContent();
 

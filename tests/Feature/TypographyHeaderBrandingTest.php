@@ -91,7 +91,7 @@ it('enlarges every topic hub card while preserving its crawlable link', function
     }
 });
 
-it('replaces only the footer contact link with an admin placeholder', function () {
+it('links the footer to admin login instead of the retired contact page', function () {
     $html = $this->get(route('home'))->assertOk()->getContent();
 
     preg_match('/<footer\b.*?<\/footer>/s', $html, $match);
@@ -102,10 +102,9 @@ it('replaces only the footer contact link with an admin placeholder', function (
         ->toContain('Admin Page')
         ->not->toContain('>Contact</a>');
 
-    // The existing Contact page stays available until the admin/auth revision.
-    $this->get(route('contact'))->assertOk();
+    $this->get('/contact')->assertNotFound();
 });
 
 it('still renders the article library media and about pages', function (string $page) {
     $this->get(route($page))->assertOk();
-})->with(['about', 'articles', 'library', 'media', 'contact']);
+})->with(['about', 'articles', 'library', 'media']);

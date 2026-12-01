@@ -1,6 +1,7 @@
 <?php
 
 use App\Livewire\Media;
+use App\Models\MediaAppearance;
 use Livewire\Livewire;
 
 it('renders the media appearances archive', function () {
@@ -89,15 +90,32 @@ it('links media navigation to the top level route', function () {
         ->assertSee('Library');
 });
 
-it('does not duplicate the featured appearance in the default archive grid', function () {
-    $component = Livewire::test(Media::class);
+it('prioritizes major broadcasters and includes the featured appearance in the full archive', function () {
+    $component = Livewire::test(Media::class)
+        ->assertSee('18 appearance ditemukan')
+        ->assertSee('Featured Appearance')
+        ->assertSeeInOrder([
+            'Dialog Squawk Box: Professional Money Laundering dan Aliran Transaksi',
+            'PPATK Ungkap Pengemplang Pajak Tekstil, Rp12 T di Rekening Karyawan',
+            'Transaksi Janggal Pemilu, ICW: Publik Perlu Tahu Pelakunya',
+            'PPATK Ungkap 571 Ribu Penerima Bansos Aktif Main Judi Online, Kemensos Siap Evaluasi',
+            'Diskusi Daring: Mati Melarat Karena Judi',
+            'Laporan dari Perbankan Sangat Membantu PPATK Lacak Transaksi Mencurigakan',
+            'Gunakan QRIS, PPATK Bongkar Modus Baru Judi Online',
+        ]);
 
-    expect(
-        substr_count(
-            $component->html(),
-            'PPATK Ungkap 571 Ribu Penerima Bansos Aktif Main Judi Online, Kemensos Siap Evaluasi'
-        )
-    )->toBe(1);
+    expect(substr_count($component->html(), 'src="https://i.ytimg.com/vi/BdxYgioGFxI/hqdefault.jpg"'))->toBe(2);
+});
+
+it('shows a fallback when the highest priority appearance has no thumbnail', function () {
+    MediaAppearance::query()
+        ->where('outlet', 'Squawk Box · CNBC Indonesia')
+        ->update(['thumbnail_url' => null]);
+
+    Livewire::test(Media::class)
+        ->assertSee('Featured Appearance')
+        ->assertSee('Belum ada gambar')
+        ->assertSee('18 appearance ditemukan');
 });
 
 it('renders verified appearance thumbnails', function () {

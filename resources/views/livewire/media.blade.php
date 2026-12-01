@@ -41,28 +41,46 @@
     @if ($featuredAppearance !== null && $search === '' && $activeCategory === 'all')
         <section class="site-container py-8 sm:py-10" aria-labelledby="featured-media-title">
             <x-ui.card class="overflow-hidden p-0">
-                <div class="grid lg:grid-cols-[16rem_minmax(0,1fr)]">
-                    <div class="border-b border-line bg-paper p-6 sm:p-7 lg:border-b-0 lg:border-r">
+                <div class="grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+                    @if (! empty($featuredAppearance['thumbnail']))
+                        <a
+                            href="{{ $featuredAppearance['url'] }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="relative block aspect-video overflow-hidden border-b border-line bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ink lg:aspect-auto lg:min-h-[18rem] lg:border-b-0 lg:border-r"
+                            aria-label="{{ $featuredAppearance['title'] }}"
+                        >
+                            <img
+                                src="{{ $featuredAppearance['thumbnail'] }}"
+                                alt=""
+                                class="absolute inset-0 h-full w-full object-cover"
+                            >
+                        </a>
+                    @else
+                        <div class="flex aspect-video items-center justify-center border-b border-line bg-slate-100 p-6 text-slate-500 lg:aspect-auto lg:min-h-[18rem] lg:border-b-0 lg:border-r">
+                            <span class="type-support">Belum ada gambar</span>
+                        </div>
+                    @endif
+
+                    <div class="min-w-0 p-6 sm:p-8 lg:p-9">
                         <p class="type-eyebrow text-accent">
                             Featured Appearance
                         </p>
 
-                        <div class="mt-5">
+                        <div class="mt-4 flex flex-wrap items-center gap-2">
                             <x-ui.badge :variant="$featuredAppearance['badgeVariant']">
                                 {{ $featuredAppearance['categoryLabel'] }}
                             </x-ui.badge>
+                            <span class="type-meta font-mono uppercase text-slate-500">
+                                {{ $featuredAppearance['date'] }}
+                            </span>
                         </div>
 
-                        <p class="type-meta mt-5 font-mono font-semibold uppercase tracking-[0.05em] text-slate-500">
-                            {{ $featuredAppearance['date'] }}
-                        </p>
-                        <p class="type-body mt-2 font-semibold text-ink">
+                        <p class="type-body mt-3 font-semibold text-ink">
                             {{ $featuredAppearance['outlet'] }}
                         </p>
-                    </div>
 
-                    <div class="p-6 sm:p-8 lg:p-9">
-                        <h2 id="featured-media-title" class="type-section-title max-w-4xl text-ink">
+                        <h2 id="featured-media-title" class="type-section-title mt-4 max-w-4xl text-ink">
                             <a
                                 href="{{ $featuredAppearance['url'] }}"
                                 target="_blank"
