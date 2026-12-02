@@ -12,7 +12,7 @@ use Livewire\Attributes\Url;
 use Livewire\Component;
 
 #[Layout('layouts::app')]
-#[Title('Wawancara & Media | M. Natsir Kongah')]
+#[Title('Wawancara Pencucian Uang | M. Natsir Kongah')]
 class Media extends Component
 {
     #[Url(as: 'q', except: '')]
