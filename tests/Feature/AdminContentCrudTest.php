@@ -19,6 +19,32 @@ beforeEach(function (): void {
     $this->actingAs(User::factory()->create(['is_admin' => true]));
 });
 
+it('requests editor scrolling only after a record is opened for editing', function (string $module, string $model) {
+    $record = $model::query()->firstOrFail();
+
+    Livewire::test(ContentEntry::class)
+        ->call('selectModule', $module)
+        ->assertNotDispatched('admin-editor-opened')
+        ->call('viewRecord', $record->id)
+        ->assertNotDispatched('admin-editor-opened')
+        ->call('editRecord', $record->id)
+        ->assertSet('editingId', $record->id)
+        ->assertSet('entry.title', $record->title)
+        ->assertDispatched('admin-editor-opened')
+        ->assertSee('x-on:admin-editor-opened.self=', false)
+        ->assertSee('x-ref="editor"', false)
+        ->assertSee('tabindex="-1"', false)
+        ->call('editRecord', $record->id)
+        ->assertDispatched('admin-editor-opened')
+        ->call('cancelEdit')
+        ->assertSet('editingId', null)
+        ->assertNotDispatched('admin-editor-opened');
+})->with([
+    'articles' => ['articles', Article::class],
+    'library' => ['library', LibraryResource::class],
+    'media' => ['media', MediaAppearance::class],
+]);
+
 it('adds recoverable soft-delete columns to all three content tables', function () {
     foreach (['articles', 'library_resources', 'media_appearances'] as $table) {
         expect(Schema::hasColumn($table, 'deleted_at'))->toBeTrue();

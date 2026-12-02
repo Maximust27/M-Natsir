@@ -1,4 +1,17 @@
-<div class="mt-9">
+<div
+    class="mt-9"
+    x-data
+    x-on:admin-editor-opened.self="$nextTick(() => {
+        const editor = $refs.editor;
+        if (!editor) return;
+
+        editor.focus({ preventScroll: true });
+        editor.scrollIntoView({
+            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+            block: 'start',
+        });
+    })"
+>
     <div class="grid gap-5 md:grid-cols-3 lg:gap-7" role="group" aria-label="Pilih jenis konten">
         @foreach ($modules as $key => $module)
             <button
@@ -32,7 +45,7 @@
         </div>
     @endif
 
-    <section id="admin-content-form" class="mt-9 scroll-mt-12 border border-line bg-white p-6 sm:p-8 lg:p-10" aria-labelledby="admin-entry-heading">
+    <section id="admin-content-form" x-ref="editor" tabindex="-1" class="mt-9 scroll-mt-12 border border-line bg-white p-6 sm:p-8 lg:p-10" aria-labelledby="admin-entry-heading">
         @if ($selected === '')
             <p class="type-eyebrow text-accent">Langkah 01</p>
             <h3 id="admin-entry-heading" class="type-section-title mt-3 text-ink">Pilih kartu untuk mulai</h3>
@@ -435,7 +448,7 @@
                                 @if ($record->trashed())
                                     <x-ui.button type="button" variant="outline" size="sm" wire:click="restoreRecord({{ $record->id }})">Pulihkan</x-ui.button>
                                 @else
-                                    <x-ui.button type="button" variant="secondary" size="sm" wire:click="editRecord({{ $record->id }})">Edit</x-ui.button>
+                                    <x-ui.button type="button" variant="secondary" size="sm" wire:click="editRecord({{ $record->id }})" aria-controls="admin-content-form">Edit</x-ui.button>
                                     <x-ui.button
                                         type="button"
                                         variant="outline"

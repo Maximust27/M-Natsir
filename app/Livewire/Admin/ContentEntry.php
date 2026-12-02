@@ -223,6 +223,8 @@ class ContentEntry extends Component
         $this->thumbnail = null;
         $this->notice = null;
         $this->resetValidation();
+
+        $this->dispatch('admin-editor-opened');
     }
 
     public function cancelEdit(): void
