@@ -30,6 +30,8 @@ final class SeoController extends Controller
 
     public function robots(): Response
     {
+        // Keep public search crawling opt-in, including AI search crawlers.
+        // The wildcard also preserves the existing policy for training crawlers.
         $body = config('seo.allow_indexing')
             ? "User-agent: *\nAllow: /\nSitemap: ".route('sitemap')."\n"
             : "User-agent: *\nDisallow: /\n";

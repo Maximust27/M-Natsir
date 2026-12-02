@@ -12,7 +12,7 @@
                     </h1>
 
                     <p class="type-lead mt-5 max-w-3xl text-ink">
-                        Wawancara, pembahasan kasus, serta forum tentang penanganan kejahatan keuangan yang dapat ditelusuri ke sumber publik.
+                        Wawancara dan forum yang melibatkan M. Natsir Kongah dalam pembahasan pencucian uang, judi online, serta kejahatan keuangan, dengan sumber publik yang dapat ditelusuri.
                     </p>
                 </div>
 

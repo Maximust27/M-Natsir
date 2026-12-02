@@ -12,7 +12,7 @@
                     </h1>
 
                     <p class="type-lead mt-5 max-w-3xl text-ink">
-                        Karya M. Natsir Kongah, kontribusi institusional, dan sumber rujukan untuk riset kejahatan keuangan.
+                        Karya M. Natsir Kongah, kontribusi institusional, dan referensi riset TPPU, anti pencucian uang, serta intelijen keuangan.
                     </p>
 
                     <p class="type-body mt-5 max-w-3xl text-ink">
