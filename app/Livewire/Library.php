@@ -11,7 +11,7 @@ use Livewire\Attributes\Url;
 use Livewire\Component;
 
 #[Layout('layouts::app')]
-#[Title('Referensi Intelijen Keuangan | M. Natsir Kongah')]
+#[Title('Referensi TPPU & Intelijen Keuangan | M. Natsir Kongah')]
 class Library extends Component
 {
     #[Url(as: 'q', except: '')]

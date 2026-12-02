@@ -7,7 +7,7 @@ it('renders the articles archive', function () {
     $this->get(route('articles'))
         ->assertOk()
         ->assertSee('ARTIKEL & ANALISIS')
-        ->assertSee('Tulisan, ringkasan opini media, dan catatan kritis seputar kejahatan keuangan.')
+        ->assertSee('Tulisan dan ringkasan opini M. Natsir Kongah tentang pencucian uang, kejahatan kerah putih, dan kejahatan keuangan, dengan rujukan sumber asli.')
         ->assertSeeLivewire(Articles::class);
 });
 

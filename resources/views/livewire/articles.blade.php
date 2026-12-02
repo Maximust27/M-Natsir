@@ -13,7 +13,7 @@
             </h1>
 
             <p class="type-lead mt-5 max-w-3xl text-ink">
-                Tulisan, ringkasan opini media, dan catatan kritis seputar kejahatan keuangan.
+                Tulisan dan ringkasan opini M. Natsir Kongah tentang pencucian uang, kejahatan kerah putih, dan kejahatan keuangan, dengan rujukan sumber asli.
             </p>
 
             <nav class="mt-8" aria-label="Peta bacaan menurut topik">

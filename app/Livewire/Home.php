@@ -9,7 +9,7 @@ use Livewire\Attributes\Title;
 use Livewire\Component;
 
 #[Layout('layouts::app')]
-#[Title('M. Natsir Kongah | Financial Intelligence Hub')]
+#[Title('Pencucian Uang & Kejahatan Kerah Putih | M. Natsir Kongah')]
 class Home extends Component
 {
     public function render(): View

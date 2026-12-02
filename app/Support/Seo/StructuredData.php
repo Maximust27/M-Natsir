@@ -2,6 +2,7 @@
 
 namespace App\Support\Seo;
 
+use App\Support\Content\TopicCatalog;
 use Illuminate\Http\Request;
 
 final class StructuredData
@@ -50,6 +51,25 @@ final class StructuredData
             // An "About Me" page can be a ProfilePage. Include the person
             // directly to make mainEntity's name and identity self-contained.
             $page['mainEntity'] = self::person();
+        }
+
+        if ($routeName === 'topics.show') {
+            $topic = TopicCatalog::find((string) $request->route('slug'));
+
+            if ($topic !== null) {
+                $page['about'] = [
+                    '@type' => 'Thing',
+                    'name' => $topic['heading'],
+                ];
+                $page['citation'] = array_map(
+                    static fn (array $reference): array => [
+                        '@type' => 'CreativeWork',
+                        'name' => $reference['label'],
+                        'url' => $reference['url'],
+                    ],
+                    $topic['conceptReferences'],
+                );
+            }
         }
 
         $graph[] = $page;

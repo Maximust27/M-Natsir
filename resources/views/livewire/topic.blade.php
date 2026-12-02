@@ -28,9 +28,16 @@
             </div>
 
             <p class="type-body mt-7 max-w-4xl border-l-2 border-amber-500 bg-stone-50 px-5 py-4 text-ink">
-                Halaman ini adalah pengantar dan peta bacaan yang disusun dari tema publikasi yang tercatat di situs.
+                Halaman ini adalah pengantar dan peta bacaan editorial, bukan tulisan asli M. Natsir Kongah.
                 Kutipan serta rincian tulisan tetap harus diperiksa melalui sumber aslinya; halaman ini bukan nasihat hukum.
                 <a href="{{ route('about') }}" wire:navigate class="font-semibold text-ink underline underline-offset-4">Lihat profil dan rujukan penulis</a>.
+            </p>
+
+            <p class="type-support mt-4 max-w-4xl text-ink">
+                <span class="font-semibold">Rujukan konsep:</span>
+                @foreach ($topic['conceptReferences'] as $reference)
+                    <a href="{{ $reference['url'] }}" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-accent">{{ $reference['label'] }}</a>@if (! $loop->last); @endif
+                @endforeach
             </p>
         </div>
     </section>

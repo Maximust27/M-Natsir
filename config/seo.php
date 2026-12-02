@@ -22,8 +22,8 @@ return [
     // Keep local, staging, and preview deployments out of search results.
     'allow_indexing' => (bool) env('SEO_ALLOW_INDEXING', false),
     'sitemap_routes' => ['home', 'about', 'articles', 'library', 'media'],
-    'default_title' => 'M. Natsir Kongah | Financial Intelligence Hub',
-    'default_description' => 'Jelajahi profil, publikasi, dan referensi M. Natsir Kongah mengenai intelijen keuangan, anti pencucian uang, serta kejahatan finansial.',
+    'default_title' => 'Pencucian Uang & Kejahatan Kerah Putih | M. Natsir Kongah',
+    'default_description' => 'Financial Intelligence Hub menghimpun kajian pencucian uang, kejahatan kerah putih, dan intelijen keuangan melalui karya dan referensi M. Natsir Kongah.',
     'default_image' => 'images/home-hero.jpeg',
     'default_image_alt' => 'Potret M. Natsir Kongah di ruang kerja',
 
@@ -31,7 +31,7 @@ return [
     // Kunci di bawah menggunakan nama route publik pada routes/web.php.
     'pages' => [
         'home' => [
-            'description' => 'Jelajahi profil dan analisis M. Natsir Kongah tentang intelijen keuangan, anti pencucian uang, pemulihan aset, dan kejahatan finansial digital.',
+            'description' => 'Pelajari pencucian uang (money laundering), kejahatan kerah putih, dan intelijen keuangan melalui peta kajian, artikel, serta referensi M. Natsir Kongah.',
         ],
         'about' => [
             'description' => 'Kenali profil M. Natsir Kongah, pengalaman profesional, kontribusi edukasi publik, dan fokus kajian dalam intelijen keuangan serta anti pencucian uang.',
@@ -39,13 +39,13 @@ return [
             'image_alt' => 'Potret M. Natsir Kongah pada halaman profil',
         ],
         'articles' => [
-            'description' => 'Kumpulan opini dan analisis M. Natsir Kongah tentang professional money laundering, asset recovery, intelijen keuangan, dan kejahatan finansial.',
+            'description' => 'Arsip opini dan analisis M. Natsir Kongah tentang pencucian uang, kejahatan kerah putih, professional money laundering, dan pemulihan aset.',
         ],
         'library' => [
-            'description' => 'Telusuri makalah, regulasi, standar, dan referensi pilihan mengenai intelijen keuangan, anti pencucian uang, dan pemulihan aset.',
+            'description' => 'Karya, laporan, regulasi TPPU, standar anti pencucian uang, dan referensi riset financial intelligence serta pemulihan aset yang dapat ditelusuri.',
         ],
         'media' => [
-            'description' => 'Jelajahi wawancara, dialog publik, dan liputan media tentang kontribusi M. Natsir Kongah dalam isu pencucian uang dan kejahatan keuangan.',
+            'description' => 'Wawancara, forum, dan liputan yang melibatkan M. Natsir Kongah dalam isu pencucian uang, judi online, dan kejahatan finansial, dengan tautan sumber asli.',
         ],
     ],
 ];

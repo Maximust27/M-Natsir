@@ -23,11 +23,11 @@ it('renders unique page metadata and social previews for all public pages', func
         ->assertSee('<meta name="twitter:description" content="'.e($description).'">', false)
         ->assertSee('<meta name="twitter:image" content="'.e($image).'">', false);
 })->with([
-    'home' => ['home', 'M. Natsir Kongah | Financial Intelligence Hub'],
+    'home' => ['home', 'Pencucian Uang & Kejahatan Kerah Putih | M. Natsir Kongah'],
     'about' => ['about', 'Profil M. Natsir Kongah | Intelijen Keuangan'],
-    'articles' => ['articles', 'Artikel Anti Pencucian Uang | M. Natsir Kongah'],
-    'library' => ['library', 'Referensi Intelijen Keuangan | M. Natsir Kongah'],
-    'media' => ['media', 'Wawancara & Media | M. Natsir Kongah'],
+    'articles' => ['articles', 'Artikel Pencucian Uang & Kejahatan Finansial | M. Natsir Kongah'],
+    'library' => ['library', 'Referensi TPPU & Intelijen Keuangan | M. Natsir Kongah'],
+    'media' => ['media', 'Wawancara Pencucian Uang | M. Natsir Kongah'],
 ]);
 
 it('keeps page descriptions distinct', function () {
