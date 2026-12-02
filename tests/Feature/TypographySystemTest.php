@@ -32,6 +32,20 @@ it('defines one reusable typography contract for all page types', function () {
         ->toContain('color: var(--color-ink);');
 });
 
+it('defines shared single-select spacing without replacing native multi-selects or high-contrast controls', function () {
+    $css = File::get(resource_path('css/app.css'));
+
+    expect($css)
+        ->toContain('select:not([multiple]):is(:not([size]), [size="1"]) {')
+        ->toContain('appearance: none;')
+        ->toContain('padding-inline-end: 2.75rem;')
+        ->toContain('background-position: right 1rem center;')
+        ->toContain('background-size: 1rem;')
+        ->toContain('@media (forced-colors: active)')
+        ->toContain('appearance: auto;')
+        ->toContain('background-image: none;');
+});
+
 it('uses typography roles for semantic headings across every Blade page', function () {
     foreach (File::allFiles(resource_path('views')) as $view) {
         $contents = File::get($view->getPathname());
