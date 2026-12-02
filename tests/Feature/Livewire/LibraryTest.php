@@ -7,7 +7,7 @@ it('renders the research library', function () {
     $this->get(route('library'))
         ->assertOk()
         ->assertSee('LIBRARY & REFERENSI')
-        ->assertSee('Karya M. Natsir Kongah, kontribusi institusional, dan sumber rujukan untuk riset kejahatan keuangan.')
+        ->assertSee('Karya M. Natsir Kongah, kontribusi institusional, dan referensi riset TPPU, anti pencucian uang, serta intelijen keuangan.')
         ->assertSeeLivewire(Library::class);
 });
 
