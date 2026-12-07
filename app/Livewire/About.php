@@ -44,6 +44,42 @@ class About extends Component
                 'label' => 'Artikel Majalah Editor',
                 'url' => 'https://majalaheditor.com/nilai-bergerak-informasi-tertinggal/',
             ],
+            [
+                'label' => 'Academia.edu (arsip lain)',
+                'url' => 'https://ui.academia.edu/NatsirKongah',
+            ],
+            [
+                'label' => 'Opini Kontan',
+                'url' => 'https://insight.kontan.co.id/news/ketika-akta-menjadi-mesin-pencuci-uang',
+            ],
+            [
+                'label' => 'Opini Republika',
+                'url' => 'https://analisis.republika.co.id/berita/tkkjqf393/bank-harus-mengenal-siapa-di-balik-uang',
+            ],
+            [
+                'label' => 'Seminar Universitas Janabadra',
+                'url' => 'https://hukum.janabadra.ac.id/2024/seminar-nasional-relevansi-penuntutan-tindak-pidana-pencucian-uang-dengan-tindak-pidana-korupsi/',
+            ],
+            [
+                'label' => 'Kumpulan Berita ANTARA',
+                'url' => 'https://www.antaranews.com/tag/natsir-kongah',
+            ],
+            [
+                'label' => 'Kolom detikNews',
+                'url' => 'https://news.detik.com/kolom/d-8487238/ketika-judi-online-bertemu-kripto-ancaman-baru-pencucian-uang-digital',
+            ],
+            [
+                'label' => 'Opini The Jakarta Post',
+                'url' => 'https://www.thejakartapost.com/news/2009/07/27/campaign-funding-lesson-watergate',
+            ],
+            [
+                'label' => 'Ulasan Opini Harian Kompas',
+                'url' => 'https://www.youtube.com/watch?v=atBJgiil77Y',
+            ],
+            [
+                'label' => 'Artikel Terbaru Majalah Editor',
+                'url' => 'https://majalaheditor.com/insight/korupsi-proyek-pemerintah-sebelum-uang-negara-dicuri/',
+            ],
         ];
     }
 
@@ -97,8 +133,8 @@ class About extends Component
                 'description' => 'Profil publik mencatat aktivitas mengajar dan pembelajaran APU sejak awal 2000-an, termasuk materi rezim anti pencucian uang.',
             ],
             [
-                'title' => 'Kehumasan & Keterbukaan Informasi',
-                'description' => 'Rekam publik PPATK menunjukkan peran berkelanjutan dalam hubungan masyarakat, layanan informasi publik, dan komunikasi isu kejahatan keuangan.',
+                'title' => 'Pembelajaran Berbasis Kasus',
+                'description' => 'Tulisan dan keterangan publik menghubungkan konsep pencucian uang dengan perkara nyata, pengawasan transaksi, perlindungan hak, serta tantangan penegakan hukum.',
             ],
             [
                 'title' => 'Tulisan & Analisis Publik',
@@ -141,6 +177,31 @@ class About extends Component
                 'source' => 'Majalah Editor',
                 'title' => 'Tulisan tentang follow the value, scam laundering, dan pengawasan berbasis risiko.',
                 'url' => 'https://majalaheditor.com/nilai-bergerak-informasi-tertinggal/',
+            ],
+            [
+                'source' => 'Kontan Insight',
+                'title' => 'Opini tentang risiko penyalahgunaan jasa profesi hukum dalam pencucian uang.',
+                'url' => 'https://insight.kontan.co.id/news/ketika-akta-menjadi-mesin-pencuci-uang',
+            ],
+            [
+                'source' => 'Republika',
+                'title' => 'Analisis pemilik manfaat dan pengawasan perbankan.',
+                'url' => 'https://analisis.republika.co.id/berita/tkkjqf393/bank-harus-mengenal-siapa-di-balik-uang',
+            ],
+            [
+                'source' => 'Fakultas Hukum Universitas Janabadra',
+                'title' => 'Rekam pengajaran melalui seminar penuntutan tindak pidana pencucian uang dan korupsi.',
+                'url' => 'https://hukum.janabadra.ac.id/2024/seminar-nasional-relevansi-penuntutan-tindak-pidana-pencucian-uang-dengan-tindak-pidana-korupsi/',
+            ],
+            [
+                'source' => 'ANTARA News',
+                'title' => 'Kumpulan liputan bertag Natsir Kongah; bukan akun pribadi atau bukti bahwa semua berita memuat pernyataan beliau.',
+                'url' => 'https://www.antaranews.com/tag/natsir-kongah',
+            ],
+            [
+                'source' => 'Academia.edu (arsip lain)',
+                'title' => 'Profil arsip tambahan dengan judul tulisan yang cocok; label afiliasi pada platform bukan verifikasi jabatan akademik.',
+                'url' => 'https://ui.academia.edu/NatsirKongah',
             ],
         ];
     }

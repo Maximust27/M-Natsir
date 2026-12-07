@@ -13,9 +13,9 @@ use App\Livewire\Library;
 use App\Livewire\Media;
 
 it('creates separate schemas for each public card type and imports the original catalogues', function () {
-    $this->assertDatabaseCount('articles', 13);
-    $this->assertDatabaseCount('library_resources', 23);
-    $this->assertDatabaseCount('media_appearances', 18);
+    $this->assertDatabaseCount('articles', 16);
+    $this->assertDatabaseCount('library_resources', 24);
+    $this->assertDatabaseCount('media_appearances', 32);
 
     foreach ([
         'articles' => ['category', 'category_label', 'source', 'date_label', 'excerpt', 'url', 'access_label', 'is_primary_source', 'source_note'],
@@ -35,13 +35,13 @@ it('creates separate schemas for each public card type and imports the original 
 it('keeps the original article order and attribution in the database', function () {
     $articles = ArticleCatalog::all();
 
-    expect($articles)->toHaveCount(13)
-        ->and($articles[0]['title'])->toBe('Kejahatan Kini Tak Lagi Memiliki Kotak')
+    expect($articles)->toHaveCount(16)
+        ->and($articles[0]['title'])->toBe('Korupsi Proyek Pemerintah: Sebelum Uang Negara Dicuri')
         ->and($articles[0]['source'])->toBe('Majalah Editor · Insight')
         ->and($articles[0]['isPrimarySource'])->toBeTrue()
-        ->and($articles[0]['url'])->toBe('https://majalaheditor.com/insight/kejahatan-kini-tak-lagi-memiliki-kotak/');
+        ->and($articles[0]['url'])->toBe('https://majalaheditor.com/insight/korupsi-proyek-pemerintah-sebelum-uang-negara-dicuri/');
 
-    expect(Article::query()->where('is_primary_source', false)->count())->toBe(2);
+    expect(Article::query()->where('is_primary_source', false)->count())->toBe(3);
 });
 
 it('renders article edits from SQL across home and archive instead of reading PHP seed snapshots', function () {
@@ -93,7 +93,7 @@ it('hides unpublished records from their public page without deleting their sour
     $media->is_published = false;
     $media->save();
 
-    expect(ArticleCatalog::all())->toHaveCount(12)
+    expect(ArticleCatalog::all())->toHaveCount(15)
         ->and(ArticleCatalog::featured(3))->toHaveCount(3);
 
     $this->get(route('articles'))->assertDontSee($article->title);
@@ -109,9 +109,9 @@ it('seeds data idempotently without overwriting edited content or existing admin
 
     $this->seed(ContentSeeder::class);
 
-    $this->assertDatabaseCount('articles', 13);
-    $this->assertDatabaseCount('library_resources', 23);
-    $this->assertDatabaseCount('media_appearances', 18);
+    $this->assertDatabaseCount('articles', 16);
+    $this->assertDatabaseCount('library_resources', 24);
+    $this->assertDatabaseCount('media_appearances', 32);
 
     expect($record->fresh()->title)->toBe('Judul hasil penyuntingan')
         ->and($admin->fresh()->is_admin)->toBeTrue()
@@ -127,9 +127,9 @@ it('uses the layout for the sole logout action and shows live content counts on 
     $html = $this->actingAs($admin)
         ->get(route('admin.dashboard'))
         ->assertOk()
-        ->assertSee('12 terbit')
-        ->assertSee('23 terbit')
-        ->assertSee('18 terbit')
+        ->assertSee('15 terbit')
+        ->assertSee('24 terbit')
+        ->assertSee('32 terbit')
         ->assertSee('Kembali ke website')
         ->getContent();
 
@@ -147,4 +147,37 @@ it('shows empty states safely if content has not been seeded yet', function () {
     $this->get(route('articles'))->assertOk();
     $this->get(route('library'))->assertOk();
     $this->get(route('media'))->assertOk();
+});
+
+it('retires superseded case-irrelevant seed records without deleting or hiding independently entered rows', function () {
+    $title = 'Laporan Survei Kepuasan Masyarakat Layanan Wawancara Media Semester I Tahun 2024';
+    $url = 'https://www.ppatk.go.id/backend/assets/uploads/20250106084043.pdf';
+
+    $legacy = LibraryResource::query()->firstOrFail()->replicate();
+    $legacy->seed_key = hash('sha256', $title.'|'.$url);
+    $legacy->title = $title;
+    $legacy->url = $url;
+    $legacy->is_published = true;
+    $legacy->save();
+
+    $manual = $legacy->replicate();
+    $manual->seed_key = hash('sha256', 'admin:manual-legacy-library');
+    $manual->save();
+
+    $title = 'PPATK Bedah Rp2.085 Triliun Perputaran Dana di 2025';
+    $url = 'https://mediaindonesia.com/ekonomi/854940/ppatk-bedah-rp2085-triliun-perputaran-dana-di-2025';
+    $media = MediaAppearance::query()->firstOrFail()->replicate();
+    $media->seed_key = hash('sha256', $title.'|'.$url);
+    $media->title = $title;
+    $media->url = $url;
+    $media->is_published = true;
+    $media->save();
+
+    $this->seed(ContentSeeder::class);
+
+    expect($legacy->fresh()->is_published)->toBeFalse()
+        ->and($manual->fresh()->is_published)->toBeTrue()
+        ->and($media->fresh()->is_published)->toBeFalse();
+    $this->assertDatabaseCount('library_resources', 26);
+    $this->assertDatabaseCount('media_appearances', 33);
 });
