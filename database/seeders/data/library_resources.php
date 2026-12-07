@@ -401,7 +401,7 @@ return [
                 'year' => 2020,
                 'topics' => ['aml-framework', 'indonesia'],
                 'topicLabels' => ['AML Framework / Pencucian Uang', 'Indonesia'],
-                'authorLabel' => 'M. Natsir Kongah, M.S. & Diana Soraya Noor, SE, Ak.',
+                'authorLabel' => 'Penyusun bersama: M. Natsir Kongah, M.S. & Diana Soraya Noor, SE, Ak.',
                 'roleLabel' => 'Penyusun bersama',
                 'summary' => 'Modul pembelajaran Pusat Pendidikan dan Pelatihan APUPPT PPATK untuk pendidikan analisis transaksi keuangan. Bagian kredit mencantumkan M. Natsir Kongah dan Diana Soraya Noor sebagai penyusun.',
                 'url' => 'https://id.scribd.com/document/1036785423/Ma-01-01-d-Rezim-Apuppt-edisi-Ke-2',
