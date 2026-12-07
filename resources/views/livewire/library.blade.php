@@ -1,7 +1,7 @@
 <div data-motion-static>
     <section class="border-b border-line bg-white">
         <div class="site-container py-14 sm:py-16 lg:py-20">
-            <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_30rem] lg:items-end">
+            <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_34rem] lg:items-end">
                 <div class="max-w-4xl">
                     <p class="type-eyebrow text-accent">
                         Research Desk
@@ -25,21 +25,21 @@
                 </div>
 
                 <div class="grid grid-cols-2 divide-x divide-y divide-line border border-line bg-paper sm:grid-cols-4 sm:divide-y-0">
-                    <div class="px-4 py-4 text-center">
+                    <div class="min-w-0 px-2 py-4 text-center">
                         <span class="type-stat block text-ink">{{ $totalResources }}</span>
-                        <span class="type-meta mt-1 block font-medium uppercase tracking-[0.05em] text-slate-500">Total</span>
+                        <span class="type-meta mt-1 block wrap-anywhere font-medium uppercase text-slate-500">Total</span>
                     </div>
-                    <div class="px-4 py-4 text-center">
+                    <div class="min-w-0 px-2 py-4 text-center">
                         <span class="type-stat block text-ink">{{ $natsirWorksCount }}</span>
-                        <span class="type-meta mt-1 block font-medium uppercase tracking-[0.05em] text-slate-500">Karya Natsir</span>
+                        <span class="type-meta mt-1 block wrap-anywhere font-medium uppercase text-slate-500">Karya Natsir</span>
                     </div>
-                    <div class="px-4 py-4 text-center">
+                    <div class="min-w-0 px-2 py-4 text-center">
                         <span class="type-stat block text-ink">{{ $institutionalCount }}</span>
-                        <span class="type-meta mt-1 block font-medium uppercase tracking-[0.05em] text-slate-500">Institusional</span>
+                        <span class="type-meta mt-1 block wrap-anywhere font-medium uppercase text-slate-500">Institusional</span>
                     </div>
-                    <div class="px-4 py-4 text-center">
+                    <div class="min-w-0 px-2 py-4 text-center">
                         <span class="type-stat block text-ink">{{ $referenceCount }}</span>
-                        <span class="type-meta mt-1 block font-medium uppercase tracking-[0.05em] text-slate-500">Referensi</span>
+                        <span class="type-meta mt-1 block wrap-anywhere font-medium uppercase text-slate-500">Referensi</span>
                     </div>
                 </div>
             </div>

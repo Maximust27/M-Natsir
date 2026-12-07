@@ -95,3 +95,15 @@ it('keeps case documentation separate from the author portfolio', function () {
         ->assertDontSee('NatWest fined')
         ->assertDontSee('Imposition of Special Measure regarding Huione Group');
 });
+
+it('keeps all four library statistic labels within responsive grid cells', function () {
+    $html = $this->get(route('library'))->assertOk()->getContent();
+
+    expect($html)
+        ->toContain('lg:grid-cols-[minmax(0,1fr)_34rem]')
+        ->toContain('grid-cols-2 divide-x divide-y divide-line border border-line bg-paper sm:grid-cols-4')
+        ->toContain('wrap-anywhere font-medium uppercase text-slate-500">Institusional</span>');
+
+    expect(substr_count($html, 'min-w-0 px-2 py-4 text-center'))->toBe(4)
+        ->and(substr_count($html, 'type-meta mt-1 block wrap-anywhere font-medium uppercase text-slate-500'))->toBe(4);
+});
