@@ -35,7 +35,9 @@ it('does not publish PR visits, awards, or Humas administrative events', functio
         ->assertDontSee('Sinergi PPATK dan Pikiran Rakyat')
         ->assertDontSee('PPATK Sabet Penghargaan Gatra Awards 2023')
         ->assertDontSee('Berbagi Pengalaman Keterbukaan Informasi Publik')
-        ->assertDontSee('Festival Kreatif Generasi Anti Pencucian Uang 2019');
+        ->assertDontSee('Festival Kreatif Generasi Anti Pencucian Uang 2019')
+        ->assertDontSee('PPATK Bedah Rp2.085 Triliun Perputaran Dana di 2025')
+        ->assertDontSee('PPATK Buka Lagi 28 Juta Lebih Rekening Nganggur yang Diblokir');
 });
 
 it('searches titles outlets roles topics and summaries', function () {
@@ -92,7 +94,7 @@ it('links media navigation to the top level route', function () {
 
 it('prioritizes major broadcasters and includes the featured appearance in the full archive', function () {
     $component = Livewire::test(Media::class)
-        ->assertSee('29 appearance ditemukan')
+        ->assertSee('32 appearance ditemukan')
         ->assertSee('Featured Appearance')
         ->assertSeeInOrder([
             'Dialog Squawk Box: Professional Money Laundering dan Aliran Transaksi',
@@ -115,7 +117,7 @@ it('shows a fallback when the highest priority appearance has no thumbnail', fun
     Livewire::test(Media::class)
         ->assertSee('Featured Appearance')
         ->assertSee('Belum ada gambar')
-        ->assertSee('29 appearance ditemukan');
+        ->assertSee('32 appearance ditemukan');
 });
 
 it('renders verified appearance thumbnails', function () {
@@ -156,4 +158,19 @@ it('includes additional attributable coverage and preserves its source type', fu
     Livewire::test(Media::class)
         ->set('search', 'Dana Syariah Indonesia')
         ->assertSee('Kasus Gagal Bayar, PPATK Blokir Rekening Dana Syariah Indonesia');
+});
+
+it('includes specific case explanations and substantive legal education', function () {
+    Livewire::test(Media::class)
+        ->set('search', 'Rafael Alun')
+        ->assertSee('Akhirnya Terungkap! PPATK Bongkar Sindikat Pajak Rafael Alun');
+    Livewire::test(Media::class)
+        ->set('search', 'Lukas Enembe')
+        ->assertSee('PPATK Sudah Lama Endus Jual Beli Rekening Seperti di Kasus Lukas Enembe');
+    Livewire::test(Media::class)
+        ->set('search', 'TPPO')
+        ->assertSee('PPATK Temukan Transaksi Rp442 Miliar Terkait Kasus TPPO');
+    Livewire::test(Media::class)
+        ->call('selectCategory', 'talks')
+        ->assertSee('Seminar Nasional: Relevansi Penuntutan Tindak Pidana Pencucian Uang dengan Tindak Pidana Korupsi');
 });

@@ -23,9 +23,9 @@ it('surfaces authored and coauthored works by M Natsir Kongah', function () {
 it('keeps institutional contributions separate from authored works', function () {
     Livewire::test(Library::class)
         ->set('collection', 'institutional')
-        ->assertSee('Laporan Semester I PPATK 2020')
-        ->assertSee('Laporan Survei Kepuasan Masyarakat Layanan Wawancara Media Semester I Tahun 2024')
-        ->assertSee('Editor: M. Natsir Kongah')
+        ->assertSee('Rezim Anti Pencucian Uang dan Pencegahan Pendanaan Terorisme (MA01.01.D)')
+        ->assertDontSee('Laporan Semester I PPATK 2020')
+        ->assertDontSee('Laporan Survei Kepuasan Masyarakat Layanan Wawancara Media Semester I Tahun 2024')
         ->assertDontSee('YAYASAN, SOEKARNO DAN PENCUCIAN UANG')
         ->assertDontSee('The FATF Recommendations');
 });
@@ -49,7 +49,7 @@ it('filters resources by institution', function () {
     Livewire::test(Library::class)
         ->set('institution', 'ppatk')
         ->assertSee('Penilaian Risiko Sektoral Tindak Pidana Siber Tahun 2024')
-        ->assertSee('Laporan Semester I PPATK 2020')
+        ->assertSee('Rezim Anti Pencucian Uang dan Pencegahan Pendanaan Terorisme (MA01.01.D)')
         ->assertDontSee('The FATF Recommendations');
 });
 
@@ -76,4 +76,22 @@ it('identifies the archived PPATK training module as a joint institutional contr
         ->assertSee('Rezim Anti Pencucian Uang dan Pencegahan Pendanaan Terorisme (MA01.01.D)')
         ->assertSee('Penyusun bersama')
         ->assertSee('Diana Soraya Noor');
+});
+
+it('keeps case documentation separate from the author portfolio', function () {
+    Livewire::test(Library::class)
+        ->set('collection', 'reference')
+        ->set('search', 'NatWest')
+        ->assertSee('NatWest fined')
+        ->assertSee('Fowler Oldfield')
+        ->assertSee('Bukan karya beliau.');
+    Livewire::test(Library::class)
+        ->set('collection', 'reference')
+        ->set('search', 'Huione Group')
+        ->assertSee('FinCEN / U.S. Treasury')
+        ->assertSee('15 Oktober 2026');
+    Livewire::test(Library::class)
+        ->set('collection', 'natsir')
+        ->assertDontSee('NatWest fined')
+        ->assertDontSee('Imposition of Special Measure regarding Huione Group');
 });

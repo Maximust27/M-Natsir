@@ -25,7 +25,7 @@ it('shows three accessible module cards and a tailored form directly below the s
         ->assertSee('03 / MODUL')
         ->assertSee('16 terbit')
         ->assertSee('24 terbit')
-        ->assertSee('29 terbit')
+        ->assertSee('32 terbit')
         ->assertSee('aria-pressed="false"', false);
 
     Livewire::test(ContentEntry::class)
@@ -201,7 +201,7 @@ it('creates a case-focused media record with date-derived year and uploaded thum
 
     $component = Livewire::test(Media::class)
         ->assertSee('Featured Appearance')
-        ->assertSee('30 appearance ditemukan')
+        ->assertSee('33 appearance ditemukan')
         ->assertSee($thumbnailSrc, false);
 
     expect(substr_count($component->html(), $thumbnailSrc))->toBe(2);
@@ -214,7 +214,7 @@ it('creates a case-focused media record with date-derived year and uploaded thum
 });
 
 it('does not silently reimport retired PR-only appearances into a fresh database', function () {
-    $this->assertDatabaseCount('media_appearances', 29);
+    $this->assertDatabaseCount('media_appearances', 32);
 
     expect(MediaAppearance::query()->where('category', 'media-visits')->count())->toBe(0)
         ->and(MediaAppearance::query()->where('category', 'recognition')->count())->toBe(0)
@@ -244,7 +244,7 @@ it('unpublishes legacy seeded PR visits on re-seed without deleting them or touc
 
     expect($legacy->fresh()->is_published)->toBeFalse()
         ->and($manual->fresh()->is_published)->toBeTrue()
-        ->and(MediaAppearance::query()->count())->toBe(31);
+        ->and(MediaAppearance::query()->count())->toBe(34);
 
     $this->get(route('media'))
         ->assertDontSee('Sinergi PPATK dan Pikiran Rakyat')

@@ -18,8 +18,14 @@ it('shows curated professional profiles without contact actions', function () {
         ->toContain('Artikel Majalah Editor')
         ->toContain('Academia.edu (arsip lain)')
         ->toContain('https://ui.academia.edu/NatsirKongah')
-        ->toContain('Profil PPATK / PPID')
-        ->toContain('https://ppid.ppatk.go.id/?p=1222')
+        ->not->toContain('Profil PPATK / PPID')
+        ->not->toContain('https://ppid.ppatk.go.id/?p=1222')
+        ->toContain('Opini Kontan')
+        ->toContain('https://insight.kontan.co.id/news/ketika-akta-menjadi-mesin-pencuci-uang')
+        ->toContain('Opini Republika')
+        ->toContain('https://analisis.republika.co.id/berita/tkkjqf393/bank-harus-mengenal-siapa-di-balik-uang')
+        ->toContain('Seminar Universitas Janabadra')
+        ->toContain('https://hukum.janabadra.ac.id/2024/seminar-nasional-relevansi-penuntutan-tindak-pidana-pencucian-uang-dengan-tindak-pidana-korupsi/')
         ->toContain('Kumpulan Berita ANTARA')
         ->toContain('https://www.antaranews.com/tag/natsir-kongah')
         ->toContain('Kolom detikNews')
@@ -51,7 +57,10 @@ it('adds the Academia author profile to Person sameAs without declaring an artic
         ->not->toContain('https://www.antaranews.com/tag/natsir-kongah')
         ->not->toContain('https://majalaheditor.com/insight/korupsi-proyek-pemerintah-sebelum-uang-negara-dicuri/')
         ->not->toContain('https://majalaheditor.com/nilai-bergerak-informasi-tertinggal/')
-        ->not->toContain('https://ppid.ppatk.go.id/?p=15022');
+        ->not->toContain('https://ppid.ppatk.go.id/?p=15022')
+        ->not->toContain('https://insight.kontan.co.id/news/ketika-akta-menjadi-mesin-pencuci-uang')
+        ->not->toContain('https://analisis.republika.co.id/berita/tkkjqf393/bank-harus-mengenal-siapa-di-balik-uang')
+        ->not->toContain('https://hukum.janabadra.ac.id/2024/seminar-nasional-relevansi-penuntutan-tindak-pidana-pencucian-uang-dengan-tindak-pidana-korupsi/');
 
     $about = $this->get(route('about'))->assertOk()->getContent();
     preg_match('~<script type="application/ld\\+json">(.*?)</script>~s', $about, $matches);

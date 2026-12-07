@@ -81,7 +81,9 @@ it('includes the new original columns and labels the older Kompas archive', func
         ->assertSee('3 Desember 2026');
     Livewire::test(Articles::class)
         ->set('search', 'Jaringan Berganti Nama')
-        ->assertSee('Kejahatan Pencucian Uang: Ketika Perusahaan Ditutup, Jaringan Berganti Nama');
+        ->assertSee('Kejahatan Pencucian Uang: Ketika Perusahaan Ditutup, Jaringan Berganti Nama')
+        ->assertSee('15 Oktober 2026')
+        ->assertSee('Huione Group');
     Livewire::test(Articles::class)
         ->set('search', 'OJK dan Organisasi Kejahatan')
         ->assertSee('Buka Arsip Publikasi');
