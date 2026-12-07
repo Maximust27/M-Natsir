@@ -69,3 +69,11 @@ it('combines topic and institution filters', function () {
         ->assertSee('Regulatory Challenges from DeFi')
         ->assertDontSee('Penilaian Risiko Sektoral Teknologi Finansial Tahun 2023');
 });
+
+it('identifies the archived PPATK training module as a joint institutional contribution', function () {
+    Livewire::test(Library::class)
+        ->set('collection', 'institutional')
+        ->assertSee('Rezim Anti Pencucian Uang dan Pencegahan Pendanaan Terorisme (MA01.01.D)')
+        ->assertSee('Penyusun bersama')
+        ->assertSee('Diana Soraya Noor');
+});

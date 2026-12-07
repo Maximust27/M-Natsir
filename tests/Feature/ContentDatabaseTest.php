@@ -13,9 +13,9 @@ use App\Livewire\Library;
 use App\Livewire\Media;
 
 it('creates separate schemas for each public card type and imports the original catalogues', function () {
-    $this->assertDatabaseCount('articles', 13);
-    $this->assertDatabaseCount('library_resources', 23);
-    $this->assertDatabaseCount('media_appearances', 18);
+    $this->assertDatabaseCount('articles', 16);
+    $this->assertDatabaseCount('library_resources', 24);
+    $this->assertDatabaseCount('media_appearances', 29);
 
     foreach ([
         'articles' => ['category', 'category_label', 'source', 'date_label', 'excerpt', 'url', 'access_label', 'is_primary_source', 'source_note'],
@@ -35,13 +35,13 @@ it('creates separate schemas for each public card type and imports the original 
 it('keeps the original article order and attribution in the database', function () {
     $articles = ArticleCatalog::all();
 
-    expect($articles)->toHaveCount(13)
-        ->and($articles[0]['title'])->toBe('Kejahatan Kini Tak Lagi Memiliki Kotak')
+    expect($articles)->toHaveCount(16)
+        ->and($articles[0]['title'])->toBe('Korupsi Proyek Pemerintah: Sebelum Uang Negara Dicuri')
         ->and($articles[0]['source'])->toBe('Majalah Editor · Insight')
         ->and($articles[0]['isPrimarySource'])->toBeTrue()
-        ->and($articles[0]['url'])->toBe('https://majalaheditor.com/insight/kejahatan-kini-tak-lagi-memiliki-kotak/');
+        ->and($articles[0]['url'])->toBe('https://majalaheditor.com/insight/korupsi-proyek-pemerintah-sebelum-uang-negara-dicuri/');
 
-    expect(Article::query()->where('is_primary_source', false)->count())->toBe(2);
+    expect(Article::query()->where('is_primary_source', false)->count())->toBe(3);
 });
 
 it('renders article edits from SQL across home and archive instead of reading PHP seed snapshots', function () {
@@ -93,7 +93,7 @@ it('hides unpublished records from their public page without deleting their sour
     $media->is_published = false;
     $media->save();
 
-    expect(ArticleCatalog::all())->toHaveCount(12)
+    expect(ArticleCatalog::all())->toHaveCount(15)
         ->and(ArticleCatalog::featured(3))->toHaveCount(3);
 
     $this->get(route('articles'))->assertDontSee($article->title);
@@ -109,9 +109,9 @@ it('seeds data idempotently without overwriting edited content or existing admin
 
     $this->seed(ContentSeeder::class);
 
-    $this->assertDatabaseCount('articles', 13);
-    $this->assertDatabaseCount('library_resources', 23);
-    $this->assertDatabaseCount('media_appearances', 18);
+    $this->assertDatabaseCount('articles', 16);
+    $this->assertDatabaseCount('library_resources', 24);
+    $this->assertDatabaseCount('media_appearances', 29);
 
     expect($record->fresh()->title)->toBe('Judul hasil penyuntingan')
         ->and($admin->fresh()->is_admin)->toBeTrue()
@@ -127,9 +127,9 @@ it('uses the layout for the sole logout action and shows live content counts on 
     $html = $this->actingAs($admin)
         ->get(route('admin.dashboard'))
         ->assertOk()
-        ->assertSee('12 terbit')
-        ->assertSee('23 terbit')
-        ->assertSee('18 terbit')
+        ->assertSee('15 terbit')
+        ->assertSee('24 terbit')
+        ->assertSee('29 terbit')
         ->assertSee('Kembali ke website')
         ->getContent();
 

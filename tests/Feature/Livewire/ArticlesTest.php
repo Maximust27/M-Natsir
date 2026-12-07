@@ -50,11 +50,11 @@ it('paginates the article archive within valid bounds', function () {
     Livewire::test(Articles::class)
         ->assertSet('page', 1)
         ->call('goToPage', 99)
-        ->assertSet('page', 3)
+        ->assertSet('page', 4)
         ->call('nextPage')
-        ->assertSet('page', 3)
+        ->assertSet('page', 4)
         ->call('previousPage')
-        ->assertSet('page', 2)
+        ->assertSet('page', 3)
         ->call('goToPage', 0)
         ->assertSet('page', 1);
 });
@@ -72,4 +72,17 @@ it('resets pagination when search or category changes', function () {
         ->assertSet('page', 2)
         ->call('selectCategory', 'pml')
         ->assertSet('page', 1);
+});
+
+it('includes the new original columns and labels the older Kompas archive', function () {
+    Livewire::test(Articles::class)
+        ->set('search', 'Korupsi Proyek Pemerintah')
+        ->assertSee('Korupsi Proyek Pemerintah: Sebelum Uang Negara Dicuri')
+        ->assertSee('3 Desember 2026');
+    Livewire::test(Articles::class)
+        ->set('search', 'Jaringan Berganti Nama')
+        ->assertSee('Kejahatan Pencucian Uang: Ketika Perusahaan Ditutup, Jaringan Berganti Nama');
+    Livewire::test(Articles::class)
+        ->set('search', 'OJK dan Organisasi Kejahatan')
+        ->assertSee('Buka Arsip Publikasi');
 });

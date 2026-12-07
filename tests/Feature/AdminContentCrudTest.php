@@ -56,7 +56,7 @@ it('shows paginated content lists with status tabs, live search and detail metad
         ->call('selectModule', 'articles')
         ->assertSee('Daftar Artikel')
         ->assertSee('Kejahatan Kini Tak Lagi Memiliki Kotak')
-        ->assertSee('13 data ditemukan')
+        ->assertSee('16 data ditemukan')
         ->assertSee('Draf')
         ->assertSee('Sampah')
         ->call('goToPage', 2)
@@ -134,7 +134,7 @@ it('edits an existing article without changing its source labels, month-only dat
         ->and($fresh->access_label)->toBe($originalAccess)
         ->and($fresh->seed_key)->toBe($originalSeedKey);
 
-    $this->assertDatabaseCount('articles', 13);
+    $this->assertDatabaseCount('articles', 16);
     Livewire::test(Articles::class)
         ->set('search', 'Analisis Baru Pencucian Uang Profesional')
         ->assertSee('Analisis Baru Pencucian Uang Profesional');
