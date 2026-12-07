@@ -34,6 +34,10 @@ class ContentSeeder extends Seeder
     private function seedArticles(): void
     {
         foreach (require database_path('seeders/data/articles.php') as $position => $record) {
+            if (DB::table('articles')->where('url', $record['url'])->exists()) {
+                continue;
+            }
+
             DB::table('articles')->insertOrIgnore([
                 'seed_key' => hash('sha256', $record['title'].'|'.$record['url']),
                 'category' => $record['category'],
