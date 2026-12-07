@@ -49,8 +49,16 @@ class About extends Component
                 'url' => 'https://ui.academia.edu/NatsirKongah',
             ],
             [
-                'label' => 'Profil PPATK / PPID',
-                'url' => 'https://ppid.ppatk.go.id/?p=1222',
+                'label' => 'Opini Kontan',
+                'url' => 'https://insight.kontan.co.id/news/ketika-akta-menjadi-mesin-pencuci-uang',
+            ],
+            [
+                'label' => 'Opini Republika',
+                'url' => 'https://analisis.republika.co.id/berita/tkkjqf393/bank-harus-mengenal-siapa-di-balik-uang',
+            ],
+            [
+                'label' => 'Seminar Universitas Janabadra',
+                'url' => 'https://hukum.janabadra.ac.id/2024/seminar-nasional-relevansi-penuntutan-tindak-pidana-pencucian-uang-dengan-tindak-pidana-korupsi/',
             ],
             [
                 'label' => 'Kumpulan Berita ANTARA',
@@ -125,8 +133,8 @@ class About extends Component
                 'description' => 'Profil publik mencatat aktivitas mengajar dan pembelajaran APU sejak awal 2000-an, termasuk materi rezim anti pencucian uang.',
             ],
             [
-                'title' => 'Kehumasan & Keterbukaan Informasi',
-                'description' => 'Rekam publik PPATK menunjukkan peran berkelanjutan dalam hubungan masyarakat, layanan informasi publik, dan komunikasi isu kejahatan keuangan.',
+                'title' => 'Pembelajaran Berbasis Kasus',
+                'description' => 'Tulisan dan keterangan publik menghubungkan konsep pencucian uang dengan perkara nyata, pengawasan transaksi, perlindungan hak, serta tantangan penegakan hukum.',
             ],
             [
                 'title' => 'Tulisan & Analisis Publik',
@@ -171,9 +179,19 @@ class About extends Component
                 'url' => 'https://majalaheditor.com/nilai-bergerak-informasi-tertinggal/',
             ],
             [
-                'source' => 'PPATK / PPID',
-                'title' => 'Rekam institusional mengenai kontribusi dalam keterbukaan informasi publik.',
-                'url' => 'https://ppid.ppatk.go.id/?p=1222',
+                'source' => 'Kontan Insight',
+                'title' => 'Opini tentang risiko penyalahgunaan jasa profesi hukum dalam pencucian uang.',
+                'url' => 'https://insight.kontan.co.id/news/ketika-akta-menjadi-mesin-pencuci-uang',
+            ],
+            [
+                'source' => 'Republika',
+                'title' => 'Analisis pemilik manfaat dan pengawasan perbankan.',
+                'url' => 'https://analisis.republika.co.id/berita/tkkjqf393/bank-harus-mengenal-siapa-di-balik-uang',
+            ],
+            [
+                'source' => 'Fakultas Hukum Universitas Janabadra',
+                'title' => 'Rekam pengajaran melalui seminar penuntutan tindak pidana pencucian uang dan korupsi.',
+                'url' => 'https://hukum.janabadra.ac.id/2024/seminar-nasional-relevansi-penuntutan-tindak-pidana-pencucian-uang-dengan-tindak-pidana-korupsi/',
             ],
             [
                 'source' => 'ANTARA News',
