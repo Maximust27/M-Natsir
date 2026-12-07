@@ -44,6 +44,34 @@ class About extends Component
                 'label' => 'Artikel Majalah Editor',
                 'url' => 'https://majalaheditor.com/nilai-bergerak-informasi-tertinggal/',
             ],
+            [
+                'label' => 'Academia.edu (arsip lain)',
+                'url' => 'https://ui.academia.edu/NatsirKongah',
+            ],
+            [
+                'label' => 'Profil PPATK / PPID',
+                'url' => 'https://ppid.ppatk.go.id/?p=1222',
+            ],
+            [
+                'label' => 'Kumpulan Berita ANTARA',
+                'url' => 'https://www.antaranews.com/tag/natsir-kongah',
+            ],
+            [
+                'label' => 'Kolom detikNews',
+                'url' => 'https://news.detik.com/kolom/d-8487238/ketika-judi-online-bertemu-kripto-ancaman-baru-pencucian-uang-digital',
+            ],
+            [
+                'label' => 'Opini The Jakarta Post',
+                'url' => 'https://www.thejakartapost.com/news/2009/07/27/campaign-funding-lesson-watergate',
+            ],
+            [
+                'label' => 'Ulasan Opini Harian Kompas',
+                'url' => 'https://www.youtube.com/watch?v=atBJgiil77Y',
+            ],
+            [
+                'label' => 'Artikel Terbaru Majalah Editor',
+                'url' => 'https://majalaheditor.com/insight/korupsi-proyek-pemerintah-sebelum-uang-negara-dicuri/',
+            ],
         ];
     }
 
@@ -141,6 +169,21 @@ class About extends Component
                 'source' => 'Majalah Editor',
                 'title' => 'Tulisan tentang follow the value, scam laundering, dan pengawasan berbasis risiko.',
                 'url' => 'https://majalaheditor.com/nilai-bergerak-informasi-tertinggal/',
+            ],
+            [
+                'source' => 'PPATK / PPID',
+                'title' => 'Rekam institusional mengenai kontribusi dalam keterbukaan informasi publik.',
+                'url' => 'https://ppid.ppatk.go.id/?p=1222',
+            ],
+            [
+                'source' => 'ANTARA News',
+                'title' => 'Kumpulan liputan bertag Natsir Kongah; bukan akun pribadi atau bukti bahwa semua berita memuat pernyataan beliau.',
+                'url' => 'https://www.antaranews.com/tag/natsir-kongah',
+            ],
+            [
+                'source' => 'Academia.edu (arsip lain)',
+                'title' => 'Profil arsip tambahan dengan judul tulisan yang cocok; label afiliasi pada platform bukan verifikasi jabatan akademik.',
+                'url' => 'https://ui.academia.edu/NatsirKongah',
             ],
         ];
     }

@@ -10,6 +10,7 @@ return [
             'https://id.linkedin.com/in/m-natsir-kongah-221615130',
             'https://kumparan.com/natsir-kongah',
             'https://independent.academia.edu/NatsirKongah',
+            'https://ui.academia.edu/NatsirKongah',
         ],
         'knows_about' => [
             'Financial Intelligence',

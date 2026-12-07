@@ -16,6 +16,20 @@ it('shows curated professional profiles without contact actions', function () {
         ->toContain('Kumparan')
         ->toContain('Academia.edu')
         ->toContain('Artikel Majalah Editor')
+        ->toContain('Academia.edu (arsip lain)')
+        ->toContain('https://ui.academia.edu/NatsirKongah')
+        ->toContain('Profil PPATK / PPID')
+        ->toContain('https://ppid.ppatk.go.id/?p=1222')
+        ->toContain('Kumpulan Berita ANTARA')
+        ->toContain('https://www.antaranews.com/tag/natsir-kongah')
+        ->toContain('Kolom detikNews')
+        ->toContain('https://news.detik.com/kolom/d-8487238/ketika-judi-online-bertemu-kripto-ancaman-baru-pencucian-uang-digital')
+        ->toContain('Opini The Jakarta Post')
+        ->toContain('https://www.thejakartapost.com/news/2009/07/27/campaign-funding-lesson-watergate')
+        ->toContain('Ulasan Opini Harian Kompas')
+        ->toContain('https://www.youtube.com/watch?v=atBJgiil77Y')
+        ->toContain('Artikel Terbaru Majalah Editor')
+        ->toContain('https://majalaheditor.com/insight/korupsi-proyek-pemerintah-sebelum-uang-negara-dicuri/')
         ->not->toContain('WhatsApp')
         ->not->toContain('href=""');
 });
@@ -32,6 +46,10 @@ it('adds the Academia author profile to Person sameAs without declaring an artic
 
     expect($sameAs)
         ->toContain('https://independent.academia.edu/NatsirKongah')
+        ->toContain('https://ui.academia.edu/NatsirKongah')
+        ->not->toContain('https://ppid.ppatk.go.id/?p=1222')
+        ->not->toContain('https://www.antaranews.com/tag/natsir-kongah')
+        ->not->toContain('https://majalaheditor.com/insight/korupsi-proyek-pemerintah-sebelum-uang-negara-dicuri/')
         ->not->toContain('https://majalaheditor.com/nilai-bergerak-informasi-tertinggal/')
         ->not->toContain('https://ppid.ppatk.go.id/?p=15022');
 
